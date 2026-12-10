@@ -123,7 +123,7 @@ LOGIN_RETRY_WAIT   = 0.28
 REGION_RETRY_WAIT  = 0.5
 
 CONFIG = {
-    "nick_prefix":      "TOM_YASIN_",
+    "nick_prefix":      "TOM_YASIN",
     "nick_max_len":     12,
     "rarity_threshold": 4,
 }
@@ -276,7 +276,7 @@ def gen_nickname():
     }
     digits = ''.join(random.choice(string.digits) for _ in range(4))
     suffix = ''.join(superscript[d] for d in digits)
-    return ('TOM_YASIN_' + suffix).encode('utf-8')
+    return ('TOM_YASIN' + suffix).encode('utf-8')
 
 
 def pick_unique_ips(region_upper, count):
@@ -812,7 +812,7 @@ class AccountGenerator:
     """
 
     @staticmethod
-    def generate_batch(count=4, region="BD", prefix="TOM_YASIN_",
+    def generate_batch(count=4, region="BD", prefix="TOM_YASIN",
                        active_mode=True, callback=None):
         CONFIG["nick_prefix"] = (prefix or "")[:8]
         region_str = str(region or "BD").upper()
