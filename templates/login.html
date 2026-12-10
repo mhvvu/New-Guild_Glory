@@ -4,7 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#02040a">
-<title>TOM TxP GLORY — Login</title>
+<title>YASIN BHAI GLORY — Login</title>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Orbitron:wght@700;900&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
 <style>
@@ -80,7 +80,16 @@ html,body{background:radial-gradient(ellipse 60% 45% at 10% 0%,rgba(31,94,255,.3
 .foot{animation:lgRise .6s .55s both}
 .support{animation:lgRise .8s .6s both}
 .err:not(:empty){animation:lgShake .4s}
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+@property --lgA{syntax:"<angle>";initial-value:0deg;inherits:false}
+@keyframes lgSpin{to{--lgA:360deg}}
+@keyframes lgTitle{0%,100%{letter-spacing:1px}50%{letter-spacing:2.4px}}
+@keyframes lgDot{0%,100%{opacity:.35;transform:scale(.8)}50%{opacity:1;transform:scale(1.25)}}
+.card{position:relative}
+.card::before{content:"";position:absolute;inset:-2px;border-radius:31px;padding:2px;pointer-events:none;background:conic-gradient(from var(--lgA),transparent 0 62%,#3381ff 78%,#ffffff 90%,transparent 100%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;animation:lgSpin 3.6s linear infinite}
+.brand-name{animation:lgShimmer 4.5s linear infinite,lgTitle 5s ease-in-out infinite}
+.brand-sub{position:relative;padding-left:14px}
+.brand-sub::before{content:"";position:absolute;left:0;top:50%;width:7px;height:7px;margin-top:-3.5px;border-radius:50%;background:#70b3ff;box-shadow:0 0 10px #70b3ff;animation:lgDot 1.6s ease-in-out infinite}
+.field input:focus{box-shadow:0 0 0 3px rgba(112,179,255,.18),0 0 22px rgba(51,129,255,.35)}
 </style>
 <script id="img-loader">
 /* ছবি লোডার: images.json বা images.txt থেকে ছবির লিংক নিয়ে সব লোগো/ছবির জায়গায় বসায়।
@@ -88,7 +97,7 @@ html,body{background:radial-gradient(ellipse 60% 45% at 10% 0%,rgba(31,94,255,.3
    images.txt   → https://.../logo.jpg   (লিংক আলাদা করতে স্পেস, নতুন লাইন বা ;; ব্যবহার করুন; প্রথম লিংকই লোগো)
    ফাইল দুটো সাইটের মূল ফোল্ডারে (index.html যেখানে আছে) রাখুন। */
 (function(){
-  var LOGO_RE=/TOM(?:%20|\s)*TxP_logo/i, urls={};
+  var LOGO_RE=/_logo\.(?:jpe?g|png|webp|gif|svg)/i, urls={};
   function parse(text,isJson){
     var out={};
     if(isJson){
@@ -144,10 +153,10 @@ html,body{background:radial-gradient(ellipse 60% 45% at 10% 0%,rgba(31,94,255,.3
 <body>
 <div class="bg-fx" aria-hidden="true"><div class="orb o1"></div><div class="orb o2"></div><span class="p" style="left:33%;--dx:-22px;animation-duration:10s;animation-delay:11s"></span><span class="p" style="left:53%;--dx:1px;animation-duration:11s;animation-delay:1s"></span><span class="p" style="left:11%;--dx:-58px;animation-duration:15s;animation-delay:8s"></span><span class="p" style="left:40%;--dx:42px;animation-duration:9s;animation-delay:3s"></span><span class="p" style="left:69%;--dx:8px;animation-duration:14s;animation-delay:4s"></span><span class="p" style="left:25%;--dx:45px;animation-duration:10s;animation-delay:4s"></span><span class="p" style="left:30%;--dx:60px;animation-duration:9s;animation-delay:10s"></span><span class="p" style="left:36%;--dx:42px;animation-duration:13s;animation-delay:3s"></span><span class="p" style="left:24%;--dx:-21px;animation-duration:13s;animation-delay:10s"></span><span class="p" style="left:96%;--dx:49px;animation-duration:14s;animation-delay:1s"></span><span class="p" style="left:80%;--dx:-17px;animation-duration:15s;animation-delay:8s"></span><span class="p" style="left:34%;--dx:-38px;animation-duration:12s;animation-delay:7s"></span><span class="p" style="left:38%;--dx:-49px;animation-duration:17s;animation-delay:4s"></span><span class="p" style="left:3%;--dx:56px;animation-duration:13s;animation-delay:9s"></span></div>
 <main class="layout">
-<section class="card" aria-label="TOM TxP GLORY login">
+<section class="card" aria-label="YASIN BHAI GLORY login">
   <div class="logo-row">
-    <div class="logo-box"><img src="/assets/TOM%20TxP_logo.jpg" alt="TOM TxP logo"></div>
-    <div><div class="brand-name">TOM TxP<br>GLORY</div><div class="brand-sub">BOT CONTROL PANEL</div></div>
+    <div class="logo-box"><img src="/assets/TOM%20TxP_logo.jpg" alt="YASIN BHAI logo"></div>
+    <div><div class="brand-name">YASIN BHAI<br>GLORY</div><div class="brand-sub">BOT CONTROL PANEL</div></div>
   </div>
   <form id="login-form">
     <div class="field"><i class="fa-solid fa-lock" aria-hidden="true"></i>
@@ -156,7 +165,7 @@ html,body{background:radial-gradient(ellipse 60% 45% at 10% 0%,rgba(31,94,255,.3
     <div id="err" class="err" role="alert" aria-live="polite"></div>
     <button class="btn" type="submit" id="submit-btn"><i class="fa-solid fa-right-to-bracket"></i>&nbsp; LOGIN</button>
   </form>
-  <div class="foot">TOM TXP GLORY SYSTEM</div>
+  <div class="foot">YASIN BHAI GLORY SYSTEM</div>
 </section>
 <aside class="support"><a href="https://t.me/txt406" target="_blank" rel="noopener noreferrer"><i class="fa-brands fa-telegram"></i> Customer Service</a><br>Chat with us on Telegram</aside>
 </main>
